@@ -1,33 +1,35 @@
-import {Directive, ElementRef, Renderer2, HostListener, AfterViewInit, Input, numberAttribute} from '@angular/core';
+import {AfterViewInit, Directive, ElementRef, Input, NgZone, OnDestroy, numberAttribute} from '@angular/core';
 
 @Directive({
   selector: '[appScrollAnimation]'
 })
-export class ScrollAnimationDirective implements AfterViewInit {
+export class ScrollAnimationDirective implements AfterViewInit, OnDestroy {
   @Input({transform: numberAttribute, alias: "appScrollAnimation"}) visibilityThreshold: number = 0.9;
 
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
+  private observer?: IntersectionObserver;
+
+  constructor(private el: ElementRef<HTMLElement>, private zone: NgZone) {}
 
   ngAfterViewInit() {
-    if (this.isElementOutOfView())
-      this.renderer.addClass(this.el.nativeElement, 'is-hidden');
+    const element = this.el.nativeElement;
+    const belowThreshold = Math.round((1 - this.visibilityThreshold) * 100);
+
+    this.zone.runOutsideAngular(() => {
+      this.observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) {
+          element.classList.add('is-hidden');
+          return;
+        }
+
+        if (element.classList.contains('is-hidden'))
+          element.classList.replace('is-hidden', 'slideAnimation');
+        this.observer?.disconnect();
+      }, {rootMargin: `100000px 100% -${belowThreshold}% 100%`});
+      this.observer.observe(element);
+    });
   }
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    if (this.isElementInView() && this.el.nativeElement.classList.contains('is-hidden')) {
-      this.renderer.removeClass(this.el.nativeElement, 'is-hidden');
-      this.renderer.addClass(this.el.nativeElement, 'slideAnimation');
-    }
-  }
-
-  private isElementInView(): boolean {
-    const rect = this.el.nativeElement.getBoundingClientRect();
-    return rect.top <= (window.innerHeight * this.visibilityThreshold);
-  }
-
-  private isElementOutOfView(): boolean {
-    const rect = this.el.nativeElement.getBoundingClientRect();
-    return rect.top > (window.innerHeight * this.visibilityThreshold);
+  ngOnDestroy() {
+    this.observer?.disconnect();
   }
 }

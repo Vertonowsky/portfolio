@@ -1,15 +1,17 @@
 <div id="contact">
-  <div class="inner">
-    <div id="box_1" class="box" appScrollAnimation="0.85">
-      <h2>{{ 'CONTACT_TITLE' | translate }}</h2>
-      <p>{{ 'CONTACT_DESCRIPTION' | translate }}</p>
-    </div>
-    <div id="box_2" class="box" appScrollAnimation="0.85"></div>
-    <div id="box_3" class="box"></div>
-    <div id="frame" appScrollAnimation="1">
-      <h2>{{ 'CONTACT_FRAME_TITLE' | translate }}</h2>
-      <p class="desc">{{ 'CONTACT_FRAME_DESCRIPTION' | translate }}</p>
-      <div class="button_contact"><i class="fa-regular fa-envelope"></i> bartosz.malec&#64;onet.pl</div>
-    </div>
+  <canvas appWavesBackground aria-hidden="true"></canvas>
+
+  <h2 appScrollAnimation="0.9">{{ 'CONTACT_FRAME_TITLE' | translate }}</h2>
+  <p class="desc" appScrollAnimation="0.9">{{ 'CONTACT_FRAME_DESCRIPTION' | translate }}</p>
+
+  <a class="email" [href]="'mailto:' + email">{{ email }}</a>
+
+  <div class="actions">
+    <a href="https://www.linkedin.com/in/b-malec/" target="_blank" class="social_link"
+       [attr.aria-label]="'footer.linkedinLabel' | translate"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>
+    <a href="https://github.com/Vertonowsky" target="_blank" class="social_link"
+       [attr.aria-label]="'footer.githubLabel' | translate"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
   </div>
+
+  <app-footer></app-footer>
 </div>

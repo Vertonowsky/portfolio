@@ -1,24 +1,29 @@
 <div id="header" [ngClass]="{'active': isHeaderBarActive}">
-  <div class="custom-select" [ngClass]="{'open': showOptions}" (click)="toggleOptions()">
-    <div class="custom-select-trigger">
+  <div class="custom-select" [ngClass]="{'open': showOptions}">
+    <button type="button" class="custom-select-trigger" aria-label="Język / Language" [attr.aria-expanded]="showOptions" (click)="toggleOptions()">
+      <i class="fa-solid fa-globe" aria-hidden="true"></i>
       <span>{{ selectedLanguage }}</span>
-      <div class="arrow"></div>
-    </div>
+      <i class="fa-solid fa-chevron-down arrow" aria-hidden="true"></i>
+    </button>
     <div class="custom-options">
-      <span
+      <button
+        type="button"
         class="custom-option"
         *ngFor="let lang of languages"
+        [class.selected]="lang === selectedLanguage"
+        [attr.aria-current]="lang === selectedLanguage ? 'true' : null"
         (click)="changeLanguage($event, lang)"
-      >{{ lang }}</span>
+      >{{ lang }}</button>
     </div>
   </div>
 
-  <div class="header_buttons" *ngIf="model">
-    <a href="#banner">{{ model.start }}</a>
-    <a href="#about_me">{{ model.aboutMe }}</a>
-    <a href="#projects_section">{{ model.projects }}</a>
-    <a href="#timeline_section">{{ model.experience }}</a>
-    <a href="#contact">{{ model.contact }}</a>
+  <div #nav class="header_buttons" *ngIf="model">
+    <span class="highlight"></span>
+    <a href="#banner" [class.active]="activeSection === 'banner'">{{ model.start }}</a>
+    <a href="#about_me" [class.active]="activeSection === 'about_me'">{{ model.aboutMe }}</a>
+    <a href="#projects_section" [class.active]="activeSection === 'projects_section'">{{ model.projects }}</a>
+    <a href="#timeline_section" [class.active]="activeSection === 'timeline_section'">{{ model.experience }}</a>
+    <a href="#contact" [class.active]="activeSection === 'contact'">{{ model.contact }}</a>
   </div>
 
   <a id="navPanelToggle" (click)="toggleMenu()" ><i class="fa fa-bars"></i></a>

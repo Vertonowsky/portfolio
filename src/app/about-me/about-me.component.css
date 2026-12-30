@@ -3,30 +3,11 @@
   width: 100%;
   margin: auto;
   text-align: center;
-  padding: 80px 0 100px 0;
+  padding: var(--space-section) 0;
   scroll-margin-top: 40px;
   user-select: none;
 }
 
-#about_me::before {
-  max-width: 2000px;
-  margin: auto;
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 850px 400px at 20% 60%,
-    rgba(18, 60, 95, 0.6) 0%,
-    rgba(10, 38, 60, 0.6) 30%,
-    rgba(6 12 19 / 0.3) 60%,
-    transparent 100%),
-
-    radial-gradient(ellipse 700px 300px at 75% 50%,
-    rgba(18, 60, 95, 1) 0%,
-    rgba(10, 38, 60, 1) 30%,
-    rgba(5, 15, 25, 1) 60%,
-    transparent 100%)
-}
 
 #about_me .inner {
   position: relative;
@@ -44,7 +25,7 @@
 .education_container {
   position: relative;
   display: flex;
-  gap: 20px;
+  gap: var(--space-l);
   flex-direction: column;
   justify-content: center;
   width: 52%;
@@ -56,18 +37,16 @@
     flex-direction: column;
     justify-content: center;
     text-align: left;
-    padding: 40px 80px 40px 30px;
-    background: rgba(10, 10, 10, 0.1);
-    cursor: pointer;
-    border: 2px solid #23517f;
-    border-radius: 10px;
-    box-shadow: inset 0 0 6px 6px rgba(34, 61, 88, 0.4);
+    padding: var(--space-xl) calc(60px + var(--space-l)) var(--space-xl) var(--space-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-edge);
+    border-radius: 12px;
     transition: background 0.3s;
   }
 
   .education_container .block:hover,
   .scholarship_container .block:hover {
-    background: rgba(30, 60, 90, 0.3);
+    background: var(--color-surface-hover);
   }
 
 
@@ -77,8 +56,12 @@
   display: flex;
   flex-direction: column;
   width: 40%;
-  gap: 30px;
+  gap: var(--space-xl);
 }
+
+  .scholarship_container .group_title {
+    display: none;
+  }
 
   .scholarship_container .block {
     position: relative;
@@ -88,11 +71,10 @@
     text-align: left;
     width: 90%;
     align-self: flex-start;
-    padding: 20px 70px 20px 25px;
-    background: rgba(10, 10, 10, 0.1);
-    border: 2px solid #183857;
-    cursor: pointer;
-    border-radius: 10px;
+    padding: var(--space-l) calc(50px + var(--space-l)) var(--space-l) var(--space-l);
+    background: var(--color-surface);
+    border: 1px solid var(--color-edge);
+    border-radius: 12px;
     transition: background 0.3s;
   }
 
@@ -126,9 +108,6 @@
 
 @media (max-width: 1280px) {
 
-  #about_me {
-    padding-bottom: 80px;
-  }
 
   .container {
     width: 95%;
@@ -151,25 +130,16 @@
 @media (max-width: 980px) {
 
   #about_me {
-    padding-top: 20px;
+    padding-top: var(--space-l);
   }
 
-  #about_me::before {
-    max-width: 1500px;
-    background:
-      radial-gradient(ellipse 850px 400px at 30% 40%,
-      rgba(18, 60, 95, 0.6) 0%,
-      rgba(10, 38, 60, 0.6) 30%,
-      rgba(6 12 19 / 0.3) 60%,
-      transparent 100%)
-  }
 
   .container{
     position: relative;
     width: 100%;
     flex-direction: column;
-    gap: 35px;
-    margin-top: 50px;
+    gap: var(--space-xl);
+    margin-top: var(--space-2xl);
   }
 
   .education_container {
@@ -177,12 +147,12 @@
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 10px;
+    gap: var(--space-m);
   }
 
     .education_container .block {
       width: 49%;
-      padding: 25px 70px 25px 20px;
+      padding: var(--space-l) calc(50px + var(--space-l)) var(--space-l) var(--space-l);
     }
 
     .education_container .heading {
@@ -190,56 +160,80 @@
     }
 
   .scholarship_container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
     width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
+    padding: var(--space-l) var(--space-s) var(--space-l);
+    background: var(--color-surface);
+    border: 1px solid var(--color-edge);
+    border-radius: 12px;
   }
 
-    .scholarship_container .block {
-      width: 45%;
-      align-self: stretch;
-      padding: 20px 20px 10px 20px;
+    .scholarship_container .group_title {
+      display: flex;
+      grid-column: 1 / -1;
+      align-items: center;
+      gap: var(--space-s);
+      margin: 0 var(--space-l) var(--space-l);
+      font-size: var(--font-subtitle);
+      color: var(--color-white);
     }
 
+    .scholarship_container .group_title i {
+      font-size: 16px;
+      color: #58e6ff;
+    }
+
+    .scholarship_container .block,
     .scholarship_container > .block:nth-of-type(2n) {
+      width: auto;
       align-self: stretch;
+      padding: var(--space-xs) var(--space-l);
+      background: none;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .scholarship_container .block + .block {
+      border-left: 1px solid var(--color-edge);
     }
 
 }
 
 @media (max-width: 768px) {
 
-  #about_me {
-    padding-bottom: 50px;
-  }
 
   .education_container {
     flex-direction: column;
     justify-content: center;
-    gap: 15px;
   }
 
     .education_container .block {
       width: 100%;
-      padding: 35px 70px 35px 25px;
+      padding: var(--space-xl) calc(50px + var(--space-l)) var(--space-xl) var(--space-l);
     }
 
   .scholarship_container {
-    flex-direction: column;
-    justify-content: center;
-    gap: 15px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-l) var(--space-l) var(--space-s);
   }
 
-    .scholarship_container .block {
-      width: 80%;
-      padding: 15px;
-      margin: 0 5%;
-      align-self: auto;
+    .scholarship_container .group_title {
+      margin: 0 0 var(--space-s);
     }
 
+    .scholarship_container .block,
     .scholarship_container > .block:nth-of-type(2n) {
-      align-self: flex-end;
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      column-gap: var(--space-m);
+      padding: var(--space-m) 0;
+    }
+
+    .scholarship_container .block + .block {
+      border-left: 0;
+      border-top: 1px solid var(--color-edge);
     }
 
 }
@@ -247,13 +241,11 @@
 @media (max-width: 360px) {
 
   .education_container .block {
-    padding: 15px 60px 15px 15px;
+    padding: var(--space-m) calc(40px + var(--space-l)) var(--space-m) var(--space-m);
   }
 
-  .scholarship_container .block {
-    width: 100%;
-    padding: 10px;
-    margin: 0;
+  .scholarship_container {
+    padding: var(--space-l) var(--space-m) var(--space-xs);
   }
 
 }

@@ -5,7 +5,6 @@ import {AboutMeComponent} from "./about-me/about-me.component";
 import {ProjectsComponent} from "./projects/projects.component";
 import {TimelineComponent} from "./timeline/timeline.component";
 import {ContactComponent} from "./contact/contact.component";
-import {FooterComponent} from "./footer/footer.component";
 import {Language} from "./language/language.enum";
 import {LanguageService} from "./language/language.serivce";
 import {TranslateService} from "@ngx-translate/core";
@@ -14,7 +13,7 @@ import {TechnologyComponent} from "./technology/technology.component";
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [HeaderComponent, BannerComponent, AboutMeComponent, ProjectsComponent, TimelineComponent, ContactComponent, FooterComponent, TechnologyComponent],
+  imports: [HeaderComponent, BannerComponent, AboutMeComponent, ProjectsComponent, TimelineComponent, ContactComponent, TechnologyComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

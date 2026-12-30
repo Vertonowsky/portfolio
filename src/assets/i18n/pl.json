@@ -45,11 +45,10 @@
   },
   "banner": {
     "fullName": "Bartosz Malec",
-    "profession": "Inżynier Oprogramowania Java",
-    "description": "Odpowiadam za rozwój i utrzymanie jednej z największych platform streamingowych w Polsce - player.pl."
+    "profession": "Kierownik Zespołu | Inżynier oprogramowania Java",
+    "description": "Odpowiadam za rozwój i utrzymanie jednej z największych platform streamingowych w Polsce - player.pl.",
+    "contact": "Napisz do mnie"
   },
-  "CONTACT_TITLE": "Cenię technologię, która ma praktyczne zastosowanie",
-  "CONTACT_DESCRIPTION": "Skupiam się na tworzeniu rozwiązań, które przynoszą konkretną wartość. Lubię wyzwania, które wymagają analitycznego myślenia, kreatywności i odpowiedzialności za efekt końcowy.",
   "CONTACT_FRAME_TITLE": "Razem możemy więcej!",
   "CONTACT_FRAME_DESCRIPTION": "Łączę techniczne podejście z praktycznym myśleniem o rozwiązaniach. Jeśli szukasz kogoś do wspólnego działania to zapraszam do kontaktu.",
   "footer": {
@@ -69,6 +68,7 @@
     "projects": [
       {
         "title": "Online-Courses",
+        "image": "project-1",
         "description": "Platforma oferująca kursy online o różnorodnej tematyce. Projekt skierowany głównie do studentów chcących poszerzyć swoją wiedzę. Zawiera własny odtwarzacz multimedialny oraz panel CMS.",
         "technologies": [
           "Java",
@@ -91,7 +91,32 @@
         ]
       },
       {
+        "title": "Przepiśnik",
+        "image": "project-4",
+        "description": "Aplikacja do planowania posiłków na cały tydzień. Liczy kalorie i makroskładniki na bieżąco, przechowuje przepisy, układa listę zakupów pod wybrany sklep i pozwala śledzić postępy. Działa na komputerze i telefonie.",
+        "technologies": [
+          "Java",
+          "Spring",
+          "Hibernate",
+          "JPA",
+          "PostgreSQL",
+          "OAuth 2.0",
+          "Angular",
+          "TypeScript",
+          "HTML",
+          "CSS",
+          "Docker",
+          "Git"
+        ],
+        "live": {
+          "value": "Strona na żywo",
+          "url": "https://przepisnik.bartosz-malec.pl/"
+        },
+        "sourceCodes": []
+      },
+      {
         "title": "Leds-Controller",
+        "image": "project-2",
         "description": "Aplikacja do zarządzania listwami LED zaprojektowana dla każdego miłośnika świateł LED. Zamontuj pasek LED na boku biurka i zmieniaj animacje za pomocą strony internetowej działającej na zewnętrznym module WiFi Arduino.",
         "technologies": [
           "JavaScript",
@@ -110,6 +135,7 @@
       },
       {
         "title": "Admin Management Panel",
+        "image": "project-3",
         "description": "Aplikacja do zarządzania treścią umożliwiająca właścicielom firm efektywne zarządzanie czasem pracy swoich pracowników. Skorzystaj z zaawansowanego kalendarza z bogatymi funkcjami, takimi jak np. kalkulacja potrzebnych zasobów na nadchodzący miesiąc!",
         "technologies": [
           "Java",
@@ -135,89 +161,10 @@
           }
         ]
       }
-    ],
-    "projectImages": [
-      "project-1-720p.webp",
-      "project-2-720p.webp",
-      "project-3-720p.webp"
     ]
   },
   "technologySection": {
-    "title": "Stos technologiczny",
-    "technologies": [
-      {
-        "name": "Java 21",
-        "icon": "java.webp"
-      },
-      {
-        "name": "Spring",
-        "icon": "spring.webp"
-      },
-      {
-        "name": "Hibernate",
-        "icon": "hibernate.webp"
-      },
-      {
-        "name": "JPA",
-        "icon": "spring-data.webp"
-      },
-      {
-        "name": "Thymeleaf",
-        "icon": "thymeleaf.webp"
-      },
-      {
-        "name": "PostgreSQL",
-        "icon": "postgresql.webp"
-      },
-      {
-        "name": "MySQL",
-        "icon": "mysql.webp"
-      },
-      {
-        "name": "ActiveMQ",
-        "icon": "activemq.webp"
-      },
-      {
-        "name": "HTML",
-        "icon": "html.webp"
-      },
-      {
-        "name": "CSS",
-        "icon": "css.webp"
-      },
-      {
-        "name": "JavaScript",
-        "icon": "javascript.webp"
-      },
-      {
-        "name": "Git",
-        "icon": "git.webp"
-      },
-      {
-        "name": "GitHub",
-        "icon": "github_white.webp"
-      },
-      {
-        "name": "Jenkins",
-        "icon": "jenkins.webp"
-      },
-      {
-        "name": "IntelliJ",
-        "icon": "intellij-idea.webp"
-      },
-      {
-        "name": "Postman",
-        "icon": "postman.webp"
-      },
-      {
-        "name": "Jira",
-        "icon": "jira.webp"
-      },
-      {
-        "name": "Confluence",
-        "icon": "confluence.webp"
-      }
-    ]
+    "title": "Stos technologiczny"
   },
   "timeline": {
     "title": "Doświadczenie zawodowe",
