@@ -8,7 +8,7 @@
   <meta name="description" content="Bartosz Malec - Java Software Engineer developing player.pl, one of the largest streaming platforms in Poland.">
   <meta name="author" content="Bartosz Malec">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#060C13">
+  <meta name="theme-color" content="#0b0c0f">
   <link rel="canonical" href="https://bartosz-malec.pl/">
 
   <meta property="og:type" content="profile">
@@ -80,22 +80,15 @@
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 
-  <!-- Preload musi wybrać dokładnie ten sam wariant co <picture> w banner.component.html.
-       Rozbicie na dwa linki z atrybutem media odwzorowuje tamten <source>; gdyby warunki
-       się rozjechały, przeglądarka pobrałaby dwa różne pliki zamiast jednego. -->
-  <link rel="preload" as="image" media="(max-width: 768px)" href="assets/images/profile-picture-720w.webp" imagesrcset="assets/images/profile-picture-360w.webp 360w,
-                     assets/images/profile-picture-600w.webp 600w,
-                     assets/images/profile-picture-720w.webp 720w" imagesizes="340px" fetchpriority="high">
-
-  <link rel="preload" as="image" media="(min-width: 768.01px)" href="assets/images/profile-picture-600w.webp" imagesrcset="assets/images/profile-picture-360w.webp 360w,
+  <!-- Preload musi wybrać dokładnie ten sam wariant co <img> w banner.component.html,
+       inaczej przeglądarka pobierze dwa różne pliki zamiast jednego. -->
+  <link rel="preload" as="image" href="assets/images/profile-picture-600w.webp" imagesrcset="assets/images/profile-picture-360w.webp 360w,
                      assets/images/profile-picture-600w.webp 600w,
                      assets/images/profile-picture-720w.webp 720w,
-                     assets/images/profile-picture-1032w.webp 1032w" imagesizes="(max-width: 1280px) 500px, 600px" fetchpriority="high">
+                     assets/images/profile-picture-1032w.webp 1032w" imagesizes="(max-width: 768px) 240px, 78vh" fetchpriority="high">
 
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-
-  <link rel="preload" href="/assets/fonts/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -110,8 +103,8 @@
       document.head.appendChild(s);
     }, { once: true });
   </script>
-<style>@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/poppins-400.woff2) format("woff2")}@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/poppins-700.woff2) format("woff2")}:root{--color-blue:#3587D8;--color-title:#595959;--color-default:#8e949a;--color-white:#f0f0f0;--color-gray:#808287;--color-gold:#B2A171;--gradient-light-blue:linear-gradient(90deg,rgba(3, 173, 229, 1) 0%, rgba(92, 163, 255, 1) 100%);--gradient-straight-line:linear-gradient(90deg, #00B9FF 0%, #8254F5 100%);--font-size-big:22px;--font-size-title:18px;--font-size-normal:15px;--font-size-smaller:14px;--font-size-phone:13px}html{scroll-behavior:smooth;overflow-x:hidden}body{font-family:Poppins,sans-serif;margin:0;overflow-x:hidden;color:var(--color-default)}*,*:after,*:before{line-height:1.2;box-sizing:border-box}body::-webkit-scrollbar{background:#34363d;width:10px;height:10px}body::-webkit-scrollbar-track{display:none}body::-webkit-scrollbar-thumb{background:#6d7180;border-radius:6px}body::-webkit-scrollbar-thumb:hover{background:#7a7e8f}body::-webkit-scrollbar-corner{background:transparent}</style><link rel="stylesheet" href="styles-KALP5EJE.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-KALP5EJE.css"></noscript></head>
+<style>@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/poppins-400.woff2) format("woff2")}@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/poppins-700.woff2) format("woff2")}:root{--color-page:#0b0c0f;--color-surface:#14161a;--color-surface-hover:#1b1e23;--color-edge:rgb(255 255 255 / .1);--color-blue:#3587D8;--color-title:#595959;--color-default:#8e949a;--color-white:#f0f0f0;--color-gray:#808287;--color-gold:#B2A171;--gradient-straight-line:linear-gradient(90deg, #00B9FF 0%, #8254F5 100%);--font-tag:13px;--font-text:15px;--font-subtitle:18px;--font-heading:24px;--font-project:clamp(24px, 2.5vw, 36px);--font-section:clamp(28px, min(4.2vw, 6.5vh), 54px);--font-name:min(6.4vw, 15vh);--space-xs:4px;--space-s:8px;--space-m:12px;--space-l:20px;--space-xl:32px;--space-2xl:48px;--space-section:clamp(48px, 5.5vw, 80px);--gutter:clamp(20px, 5vw, 88px)}@media (max-width: 768px),(max-aspect-ratio: 1){:root{--font-name:min(14vw, 10.5vh)}}@media (max-width: 768px){:root{--font-text:14px;--font-subtitle:16px;--font-heading:20px}}@media (max-width: 480px){:root{--font-heading:18px}}html{scroll-behavior:smooth;overflow-x:hidden}body{font-family:Poppins,sans-serif;margin:0;overflow-x:clip;color:var(--color-default)}*,*:after,*:before{line-height:1.2;box-sizing:border-box}body::-webkit-scrollbar{background:#34363d;width:10px;height:10px}body::-webkit-scrollbar-track{display:none}body::-webkit-scrollbar-thumb{background:#6d7180;border-radius:6px}body::-webkit-scrollbar-thumb:hover{background:#7a7e8f}body::-webkit-scrollbar-corner{background:transparent}</style><link rel="stylesheet" href="styles-WCNC7ZSW.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-WCNC7ZSW.css"></noscript></head>
 <body>
   <app-root></app-root>
-<script src="main-VDN4MFQV.js" type="module"></script></body>
+<script src="main-GY72RKAP.js" type="module"></script></body>
 </html>

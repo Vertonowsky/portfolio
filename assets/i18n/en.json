@@ -45,11 +45,10 @@
   },
   "banner": {
     "fullName": "Bartosz Malec",
-    "profession": "Java Software Engineer",
-    "description": "I am responsible for the development and maintenance of one of the largest streaming platforms in Poland – player.pl."
+    "profession": "Team Manager | Java Software Engineer",
+    "description": "I am responsible for the development and maintenance of one of the largest streaming platforms in Poland – player.pl.",
+    "contact": "Get in touch"
   },
-  "CONTACT_TITLE": "I value technology that has practical applications",
-  "CONTACT_DESCRIPTION": "I focus on building solutions that deliver real value. I enjoy challenges that require analytical thinking, creativity, and responsibility for the final outcome.",
   "CONTACT_FRAME_TITLE": "We can achieve more together!",
   "CONTACT_FRAME_DESCRIPTION": "I combine a technical approach with practical problem solving. If you're looking for someone to collaborate with, feel free to get in touch.",
   "footer": {
@@ -69,6 +68,7 @@
     "projects": [
       {
         "title": "Online-Courses",
+        "image": "project-1",
         "description": "Website offering online courses with variety of different topics. Project is mainly targeted to students willing to expand their knowledge. There is included a custom media player and a CMS panel.",
         "technologies": [
           "Java",
@@ -91,7 +91,32 @@
         ]
       },
       {
+        "title": "Przepiśnik",
+        "image": "project-4",
+        "description": "Meal planning application for the whole week. It counts calories and macros on the fly, stores recipes, arranges the shopping list to match your store and lets you track your progress. Works on both desktop and mobile.",
+        "technologies": [
+          "Java",
+          "Spring",
+          "Hibernate",
+          "JPA",
+          "PostgreSQL",
+          "OAuth 2.0",
+          "Angular",
+          "TypeScript",
+          "HTML",
+          "CSS",
+          "Docker",
+          "Git"
+        ],
+        "live": {
+          "value": "Live website",
+          "url": "https://przepisnik.bartosz-malec.pl/"
+        },
+        "sourceCodes": []
+      },
+      {
         "title": "Leds-Controller",
+        "image": "project-2",
         "description": "LED strip management application designed for every lover of LED lights. Mount led strip to the side of your desk and change animations using online website running on external arduino WiFi module.",
         "technologies": [
           "JavaScript",
@@ -103,13 +128,14 @@
         ],
         "sourceCodes": [
           {
-            "value": "Kod źródłowy",
+            "value": "Source code",
             "url": "https://github.com/Vertonowsky/Leds-Controller"
           }
         ]
       },
       {
         "title": "Admin Management Panel",
+        "image": "project-3",
         "description": "Content Management application allowing company owners to effectively manage work time of their employees. Make use of an advanced calendar with powerful features, such as calculating the resources needed for the upcoming month!",
         "technologies": [
           "Java",
@@ -135,89 +161,10 @@
           }
         ]
       }
-    ],
-    "projectImages": [
-      "project-1-720p.webp",
-      "project-2-720p.webp",
-      "project-3-720p.webp"
     ]
   },
   "technologySection": {
-    "title": "Technology stack",
-    "technologies": [
-      {
-        "name": "Java 21",
-        "icon": "java.webp"
-      },
-      {
-        "name": "Spring",
-        "icon": "spring.webp"
-      },
-      {
-        "name": "Hibernate",
-        "icon": "hibernate.webp"
-      },
-      {
-        "name": "JPA",
-        "icon": "spring-data.webp"
-      },
-      {
-        "name": "Thymeleaf",
-        "icon": "thymeleaf.webp"
-      },
-      {
-        "name": "PostgreSQL",
-        "icon": "postgresql.webp"
-      },
-      {
-        "name": "MySQL",
-        "icon": "mysql.webp"
-      },
-      {
-        "name": "ActiveMQ",
-        "icon": "activemq.webp"
-      },
-      {
-        "name": "HTML",
-        "icon": "html.webp"
-      },
-      {
-        "name": "CSS",
-        "icon": "css.webp"
-      },
-      {
-        "name": "JavaScript",
-        "icon": "javascript.webp"
-      },
-      {
-        "name": "Git",
-        "icon": "git.webp"
-      },
-      {
-        "name": "GitHub",
-        "icon": "github_white.webp"
-      },
-      {
-        "name": "Jenkins",
-        "icon": "jenkins.webp"
-      },
-      {
-        "name": "IntelliJ",
-        "icon": "intellij-idea.webp"
-      },
-      {
-        "name": "Postman",
-        "icon": "postman.webp"
-      },
-      {
-        "name": "Jira",
-        "icon": "jira.webp"
-      },
-      {
-        "name": "Confluence",
-        "icon": "confluence.webp"
-      }
-    ]
+    "title": "Technology stack"
   },
   "timeline": {
     "title": "Work experience",
