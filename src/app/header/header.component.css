@@ -9,115 +9,172 @@
   width: 100%;
   height: 70px;
   background: transparent;
-  padding: 12px 45px 12px 0;
-  gap: 30px;
+  padding: var(--space-m) var(--space-2xl) var(--space-m) 0;
+  gap: var(--space-xl);
   user-select: none;
-  transition: all 0.3s;
   z-index: 100;
 }
 
 .header_buttons {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: var(--space-xl);
 }
 
 
-#header.active {
-  background: #080810;
+/* Szkło jest osobną warstwą, bo samo backdrop-filter włącza się skokowo.
+   Tu zmienia się tylko opacity, więc tło, rozmycie i cień pojawiają się razem. */
+#header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgb(11 12 15 / .75);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border-bottom: 1px solid var(--color-edge);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#header.active::before {
+  opacity: 1;
+}
+
+#header .header_buttons {
+  position: relative;
+  gap: var(--space-xs);
+}
+
+#header .header_buttons a {
+  padding: 10px var(--space-m);
+}
+
+.highlight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--width, 0);
+  border-radius: 8px;
+  background: rgb(140 180 255 / .15);
+  translate: var(--left, 0) 0;
+  transition: translate .5s cubic-bezier(.16, 1, .3, 1), width .5s cubic-bezier(.16, 1, .3, 1);
 }
 
 .header_buttons a {
   position: relative;
-  font-size: 15px;
+  font-size: var(--font-text);
   font-weight: bold;
-  color: #E9EDF3;
+  color: #a8abb3;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: color 0.25s;
   z-index: 2;
+}
+
+.header_buttons a:hover,
+.header_buttons a.active,
+#min-header a {
+  color: #eef4ff;
 }
 
 .custom-select {
   position: relative;
-  display: flex;
-  flex-direction: column;
   user-select: none;
-  font-size: 15px;
+}
+
+.custom-select button {
+  border: 0;
+  font-family: inherit;
+  font-size: var(--font-text);
   font-weight: bold;
-  width: 60px;
-  color: #E9EDF3;
-  background: transparent;
-  border: 1px solid #E9EDF3;
-  border-radius: 5px;
-  padding: 6px;
+  text-transform: uppercase;
+  color: #eef4ff;
   cursor: pointer;
-  transition: background 0.3s;
 }
 
-.custom-select:hover {
-  background: rgba(97 98 109 / 0.7)
+.custom-select button:focus-visible {
+  outline: 2px solid #58e6ff;
+  outline-offset: 2px;
 }
 
-.custom-select .arrow {
-  width: 0;
-  height: 0;
-  margin-left: 10px;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 5px solid #E9EDF3;
-  transition: transform 0.3s;
+.custom-select .custom-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  height: 38px;
+  padding: 0 var(--space-m);
+  border: 1px solid rgb(255 255 255 / .16);
+  border-radius: 8px;
+  background: rgb(24 26 31 / .75);
+  transition: background .25s, border-color .25s;
+}
+
+.custom-select .custom-select-trigger:hover,
+.custom-select.open .custom-select-trigger {
+  background: rgb(44 47 55 / .9);
+  border-color: rgb(255 255 255 / .3);
+}
+
+.fa-globe {
+  font-size: 15px;
+  color: #d5d8de;
+}
+
+.arrow {
+  font-size: 10px;
+  color: #a8abb3;
+  transition: transform .3s;
 }
 
 .custom-select.open .arrow {
   transform: rotate(-180deg);
 }
 
+.custom-options {
+  position: absolute;
+  z-index: 101;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border: 1px solid rgb(255 255 255 / .16);
+  border-radius: 10px;
+  background: #16181d;
+  box-shadow: 0 16px 40px rgb(0 0 0 / .5);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .2s, transform .25s, visibility .2s;
+}
+
 .custom-select.open .custom-options {
   visibility: visible;
   opacity: 1;
+  transform: none;
 }
 
-.custom-select-trigger {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  text-transform: uppercase;
+.custom-select .custom-option {
+  height: 34px;
+  padding: 0;
+  border-radius: 7px;
+  color: #a8abb3;
+  background: transparent;
+  transition: background .2s, color .2s;
 }
 
-.custom-options {
-  position: absolute;
-  display: flex;
-  visibility: hidden;
-  opacity: 0;
-  flex-direction: column;
-  top: 100%;
-  left: 0;
-  text-transform: uppercase;
-  width: 100%;
-  background: #E9EDF3;
-  color: #000;
-  border-radius: 0 0 5px 5px;
-  transition: opacity 0.3s, visibility 0.3s;
-  z-index: 101;
+.custom-select .custom-option:hover {
+  color: #eef4ff;
+  background: rgb(255 255 255 / .07);
 }
 
-.custom-options .custom-option {
-  position: relative;
-  width: 100%;
-  padding: 10px 15px;
-  text-align: center;
-  cursor: pointer;
-  border-radius: 0 0 5px 5px;
-  transition: background-color 0.3s;
-}
-
-.custom-options .custom-option:hover {
-  background-color: #d6d8df;
-}
-
-.custom-options .custom-option.selected {
-  background-color: #d6d8df;
+.custom-select .custom-option.selected {
+  color: #7fdcff;
+  background: rgb(140 180 255 / .16);
 }
 
 
@@ -148,7 +205,7 @@
   width: 250px;
   height: 100%;
   z-index: 20;
-  background: #080810;
+  background: #111317;
   transition: visibility 0.5s, right 0.5s;
 }
 
@@ -182,6 +239,13 @@
 
 @media (max-width: 768px) {
 
+  /* Rozmycie liczone przy każdej klatce najmocniej obciąża telefony */
+  #header::before {
+    background: rgb(11 12 15 / .94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   #navPanelToggle {
     display: block;
   }
@@ -192,7 +256,7 @@
 
   #header {
     justify-content: space-between;
-    padding-left: 20px;
+    padding-left: var(--space-l);
   }
 
 }
@@ -203,11 +267,15 @@
     gap: 0;
     min-height: 60px;
     height: auto;
-    padding-right: 20px;
+    padding-right: var(--space-l);
   }
 
-  .header_buttons a {
-    font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .highlight {
+    transition: none;
   }
 
 }

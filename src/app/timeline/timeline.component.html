@@ -9,16 +9,23 @@
         <img src="{{'assets/images/' + job.icon }}" width="36" height="36" loading="lazy" alt="{{ job.title }}">
       </div>
 
+      <div class="year-track" aria-hidden="true">
+        <div class="year">
+          <span class="digit" *ngFor="let position of [0, 1, 2, 3]"><span class="reel"></span></span>
+          <span class="until" *ngIf="untilNow(job) as now">– {{ now }}</span>
+        </div>
+      </div>
+
       <div class="timeline-content" appScrollAnimation="0.80">
-        <h2 class="company"><b class="background_light_blue"> <i class="fa-solid fa-cube"></i> {{ job.company }}</b></h2>
-          <ul class="promotion-list">
-            <li *ngFor="let promo of job.promotions" class="promotion">
+        <h2 class="company"><b> <i class="fa-solid fa-cube"></i> {{ job.company }}</b></h2>
+          <ul class="promotion-list" [class.career]="job.promotions?.length">
+            <li *ngFor="let promo of job.promotions" class="role" [class.now]="promo.current">
               <p class="title">{{ promo.title }} <span *ngIf="promo.current" class="badge-current"> {{ model.currentJobTitle }} </span></p>
               <div class="date">
                 <p> <i class="fa-regular fa-calendar-days"></i> {{ promo.date }}</p>
               </div>
             </li>
-            <li>
+            <li class="role">
               <p class="title">{{ job.title }} <span *ngIf="job.current" class="badge-current"> {{ model.currentJobTitle }} </span></p>
               <div class="date">
                 <p> <i class="fa-regular fa-calendar-days"></i> {{ job.date }}</p>
@@ -33,5 +40,6 @@
           </ul>
       </div>
     </div>
+    <span class="beam" aria-hidden="true"></span>
   </div>
 </div>

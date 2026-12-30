@@ -1,13 +1,14 @@
 export interface ProjectSection {
   title: string;
   projects: Project[];
-  projectImages: string[];
 }
 
 export interface Project {
   title: string;
+  image: string;
   description: string;
   technologies: string[];
+  live?: ExternalButton;
   sourceCodes: ExternalButton[];
 }
 

@@ -1,8 +1,10 @@
-import {ChangeDetectorRef, Component, EventEmitter, HostListener, Input, OnInit, Output} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Input, NgZone, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {Language} from "../language/language.enum";
 import {NgClass, NgForOf, NgIf} from "@angular/common";
 import {TranslateModule, TranslateService} from "@ngx-translate/core";
 import {Header} from "./header.model";
+
+const SECTIONS = ['banner', 'about_me', 'projects_section', 'timeline_section', 'contact'];
 
 @Component({
   selector: 'app-header',
@@ -16,17 +18,23 @@ import {Header} from "./header.model";
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() selectedLanguage!: Language;
   @Input() isHeaderBarActive!: boolean;
   @Input() isHeaderOpened!: boolean;
   @Output() languageChange = new EventEmitter<Language>();
+  @ViewChild('nav') nav?: ElementRef<HTMLElement>;
 
   languages : string[] = Object.values(Language);
   showOptions : boolean = false;
   model?: Header;
+  activeSection = SECTIONS[0];
 
-  constructor(private translate: TranslateService, private changeDetector: ChangeDetectorRef) {}
+  private listeners = new AbortController();
+  private resizeObserver?: ResizeObserver;
+  private frame = 0;
+
+  constructor(private translate: TranslateService, private changeDetector: ChangeDetectorRef, private zone: NgZone) {}
 
   ngOnInit() {
     this.toggleHeaderClass();
@@ -37,16 +45,62 @@ export class HeaderComponent implements OnInit {
     });
   }
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    this.toggleHeaderClass();
+  ngAfterViewInit() {
+    this.zone.runOutsideAngular(() => {
+      addEventListener('scroll', () => this.scheduleHighlight(), {signal: this.listeners.signal, passive: true});
+
+      this.resizeObserver = new ResizeObserver(() => this.moveHighlight());
+      this.resizeObserver.observe(this.nav!.nativeElement);
+    });
+  }
+
+  ngOnDestroy() {
+    this.listeners.abort();
+    this.resizeObserver?.disconnect();
+    cancelAnimationFrame(this.frame);
+  }
+
+  private scheduleHighlight() {
+    if (!this.frame)
+      this.frame = requestAnimationFrame(() => {
+        this.frame = 0;
+        this.toggleHeaderClass();
+        this.updateActiveSection();
+      });
+  }
+
+  private updateActiveSection() {
+    const line = innerHeight * 0.45;
+    const passed = SECTIONS.filter(id => {
+      const section = document.getElementById(id);
+      return section && section.getBoundingClientRect().top <= line;
+    });
+    const current = passed[passed.length - 1] ?? SECTIONS[0];
+
+    if (current !== this.activeSection) {
+      this.activeSection = current;
+      this.changeDetector.detectChanges();
+      this.moveHighlight();
+    }
+  }
+
+  private moveHighlight() {
+    const nav = this.nav!.nativeElement;
+    const active = nav.querySelector<HTMLElement>('a.active')!;
+    nav.style.setProperty('--left', `${active.offsetLeft}px`);
+    nav.style.setProperty('--width', `${active.offsetWidth}px`);
   }
 
   private toggleHeaderClass() {
     if (this.isHeaderOpened)
       return;
 
-    this.isHeaderBarActive = document.body.scrollTop > 40 || document.documentElement.scrollTop > 40;
+    const active = scrollY > 40;
+    if (active === this.isHeaderBarActive)
+      return;
+
+    this.isHeaderBarActive = active;
+    this.changeDetector.markForCheck();
   }
 
   toggleOptions() {

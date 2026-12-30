@@ -1,0 +1,23 @@
+{
+  "technologies": [
+    { "name": "Java 21", "icon": "java.webp", "color": "#1c4fa8" },
+    { "name": "Spring", "icon": "spring.webp", "color": "#1f6b2c" },
+    { "name": "Hibernate", "icon": "hibernate.webp", "color": "#4b4a38" },
+    { "name": "JPA", "icon": "spring-data.webp", "color": "#17604d" },
+    { "name": "Thymeleaf", "icon": "thymeleaf.webp", "color": "#0f5a22" },
+    { "name": "PostgreSQL", "icon": "postgresql.webp", "color": "#1d4e7c" },
+    { "name": "MySQL", "icon": "mysql.webp", "color": "#7a4a12" },
+    { "name": "ActiveMQ", "icon": "activemq.webp", "color": "#5a1f57" },
+    { "name": "HTML", "icon": "html.webp", "color": "#8a3113" },
+    { "name": "CSS", "icon": "css.webp", "color": "#3a2aa6" },
+    { "name": "JavaScript", "icon": "javascript.webp", "color": "#77660e" },
+    { "name": "Git", "icon": "git.webp", "color": "#7a2413" },
+    { "name": "GitHub", "icon": "github_white.webp", "color": "#353c52" },
+    { "name": "Jenkins", "icon": "jenkins.webp", "color": "#6e2630" },
+    { "name": "IntelliJ", "icon": "intellij-idea.webp", "color": "#5b1b6b" },
+    { "name": "Postman", "icon": "postman.webp", "color": "#8a3513" },
+    { "name": "Jira", "icon": "jira.webp", "color": "#1746a8" },
+    { "name": "Confluence", "icon": "confluence.webp", "color": "#143f96" }
+  ],
+  "projectGlows": ["#0b6fc4", "#1e6b47", "#7a4a08", "#a3307f"]
+}

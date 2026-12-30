@@ -1,13 +1,14 @@
 import {Component, Input} from '@angular/core';
-import {NgForOf} from "@angular/common";
+import {NgForOf, NgIf} from "@angular/common";
 import {TranslateModule} from "@ngx-translate/core";
-import {Project, ProjectSection} from "../projects.model";
+import {Project} from "../projects.model";
 
 @Component({
   selector: 'app-project-item',
   standalone: true,
   imports: [
     NgForOf,
+    NgIf,
     TranslateModule,
   ],
   templateUrl: './project-item.component.html',
@@ -16,6 +17,5 @@ import {Project, ProjectSection} from "../projects.model";
 export class ProjectItemComponent {
 
   @Input() project!: Project;
-  @Input() model!: ProjectSection | undefined;
 
 }

@@ -9,7 +9,7 @@
         content="Bartosz Malec - Java Software Engineer developing player.pl, one of the largest streaming platforms in Poland.">
   <meta name="author" content="Bartosz Malec">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#060C13">
+  <meta name="theme-color" content="#0b0c0f">
   <link rel="canonical" href="https://bartosz-malec.pl/">
 
   <meta property="og:type" content="profile">
@@ -83,30 +83,19 @@
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 
-  <!-- Preload musi wybrać dokładnie ten sam wariant co <picture> w banner.component.html.
-       Rozbicie na dwa linki z atrybutem media odwzorowuje tamten <source>; gdyby warunki
-       się rozjechały, przeglądarka pobrałaby dwa różne pliki zamiast jednego. -->
-  <link rel="preload" as="image" media="(max-width: 768px)"
-        href="assets/images/profile-picture-720w.webp"
-        imagesrcset="assets/images/profile-picture-360w.webp 360w,
-                     assets/images/profile-picture-600w.webp 600w,
-                     assets/images/profile-picture-720w.webp 720w"
-        imagesizes="340px"
-        fetchpriority="high">
-
-  <link rel="preload" as="image" media="(min-width: 768.01px)"
+  <!-- Preload musi wybrać dokładnie ten sam wariant co <img> w banner.component.html,
+       inaczej przeglądarka pobierze dwa różne pliki zamiast jednego. -->
+  <link rel="preload" as="image"
         href="assets/images/profile-picture-600w.webp"
         imagesrcset="assets/images/profile-picture-360w.webp 360w,
                      assets/images/profile-picture-600w.webp 600w,
                      assets/images/profile-picture-720w.webp 720w,
                      assets/images/profile-picture-1032w.webp 1032w"
-        imagesizes="(max-width: 1280px) 500px, 600px"
+        imagesizes="(max-width: 768px) 240px, 78vh"
         fetchpriority="high">
 
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-
-  <link rel="preload" href="/assets/fonts/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
   <script>
     window.dataLayer = window.dataLayer || [];

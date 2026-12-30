@@ -1,0 +1,18 @@
+<div class="stage">
+  <div class="light" *ngFor="let technology of technologies; let i = index"
+       [style.--color]="technology.color" [class.on]="i === selected"></div>
+
+  <!-- Pętla po jednym elemencie tworzy go od nowa, dzięki czemu animacja wejścia rusza przy każdej zmianie -->
+  <div class="show" *ngFor="let technology of [technologies[selected]]">
+    <img [src]="'assets/images/logo/' + technology.icon" alt="">
+    <p>{{ technology.name }}</p>
+  </div>
+
+  <div class="keys">
+    <button *ngFor="let technology of technologies; let i = index" type="button" [style.--color]="technology.color"
+            [class.on]="i === selected" [attr.aria-label]="technology.name" [attr.aria-pressed]="i === selected"
+            (mouseenter)="select(i)" (focus)="select(i)" (click)="select(i)">
+      <img [src]="'assets/images/logo/' + technology.icon" alt="" loading="lazy">
+    </button>
+  </div>
+</div>
