@@ -19,5 +19,5 @@
     { "name": "Jira", "icon": "jira.webp", "color": "#1746a8" },
     { "name": "Confluence", "icon": "confluence.webp", "color": "#143f96" }
   ],
-  "projectGlows": ["#0b6fc4", "#1e6b47", "#7a4a08", "#a3307f"]
+  "projectGlows": ["#0b6fc4", "#1e6b47", "#a8382f", "#7a4a08", "#a3307f"]
 }

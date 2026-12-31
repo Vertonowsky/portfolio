@@ -4,7 +4,7 @@
 
   <!-- Pętla po jednym elemencie tworzy go od nowa, dzięki czemu animacja wejścia rusza przy każdej zmianie -->
   <div class="show" *ngFor="let technology of [technologies[selected]]">
-    <img [src]="'assets/images/logo/' + technology.icon" alt="">
+    <img [src]="'assets/images/logo/' + technology.icon" alt="" width="256" height="256" loading="lazy">
     <p>{{ technology.name }}</p>
   </div>
 
@@ -12,7 +12,7 @@
     <button *ngFor="let technology of technologies; let i = index" type="button" [style.--color]="technology.color"
             [class.on]="i === selected" [attr.aria-label]="technology.name" [attr.aria-pressed]="i === selected"
             (mouseenter)="select(i)" (focus)="select(i)" (click)="select(i)">
-      <img [src]="'assets/images/logo/' + technology.icon" alt="" loading="lazy">
+      <img [src]="'assets/images/logo/' + technology.icon" alt="" width="64" height="64" loading="lazy">
     </button>
   </div>
 </div>

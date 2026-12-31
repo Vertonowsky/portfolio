@@ -87,8 +87,9 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
   private moveHighlight() {
     const nav = this.nav!.nativeElement;
     const active = nav.querySelector<HTMLElement>('a.active')!;
-    nav.style.setProperty('--left', `${active.offsetLeft}px`);
-    nav.style.setProperty('--width', `${active.offsetWidth}px`);
+    const {offsetLeft, offsetWidth} = active;
+    nav.style.setProperty('--left', `${offsetLeft}px`);
+    nav.style.setProperty('--width', `${offsetWidth}px`);
   }
 
   private toggleHeaderClass() {
