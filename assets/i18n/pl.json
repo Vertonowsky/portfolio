@@ -115,6 +115,24 @@
         "sourceCodes": []
       },
       {
+        "title": "Tajniacy",
+        "image": "project-5",
+        "description": "Gra słowna online dla dwóch drużyn. Telefony graczy służą do sterowania, a telewizor pokazuje planszę na żywo. Wystarczy założyć pokój i podać znajomym kod, bez instalacji i zakładania konta.",
+        "technologies": [
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "WebSocket",
+          "Cloudflare Workers",
+          "Git"
+        ],
+        "live": {
+          "value": "Zagraj online",
+          "url": "https://tajniacy.bartosz-malec.pl/"
+        },
+        "sourceCodes": []
+      },
+      {
         "title": "Leds-Controller",
         "image": "project-2",
         "description": "Aplikacja do zarządzania listwami LED zaprojektowana dla każdego miłośnika świateł LED. Zamontuj pasek LED na boku biurka i zmieniaj animacje za pomocą strony internetowej działającej na zewnętrznym module WiFi Arduino.",

@@ -115,6 +115,24 @@
         "sourceCodes": []
       },
       {
+        "title": "Tajniacy",
+        "image": "project-5",
+        "description": "Online word game for two teams, based on Codenames. Players use their phones as controllers while the TV shows the board live. Just create a room and share the code, with no installation or account needed.",
+        "technologies": [
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "WebSocket",
+          "Cloudflare Workers",
+          "Git"
+        ],
+        "live": {
+          "value": "Play online",
+          "url": "https://tajniacy.bartosz-malec.pl/"
+        },
+        "sourceCodes": []
+      },
+      {
         "title": "Leds-Controller",
         "image": "project-2",
         "description": "LED strip management application designed for every lover of LED lights. Mount led strip to the side of your desk and change animations using online website running on external arduino WiFi module.",
